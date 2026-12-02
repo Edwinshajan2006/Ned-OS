@@ -1,11 +1,12 @@
 # Fedora terminal configuration
 
 - `fish/config.fish` initializes Starship.
-- `fish/functions/` contains optional Fish helper functions.
+- `fish/functions/` contains Fish helper functions, including Fastfetch integration.
+- `scripts/github-fastfetch.py` displays GitHub contribution statistics.
 - `starship.toml` defines the NED-OS prompt.
 
-Copy these files into the matching paths under `~/.config/`. Back up existing files first.
+The GitHub dashboard uses public contribution data and Python standard library. It requires internet access but no GitHub token.
 
-The helpers assume the relevant commands are installed. In particular, `ll`, `la` and `ls` use Eza; `cat` uses Bat; and `update` uses DNF.
+Copy files into their matching locations under `~/.config/` and `~/.local/bin/`. Back up existing files first.
 
-No packages are installed and no existing user configuration is overwritten automatically by this repository.
+The helpers use Eza, Bat, iproute and DNF. No packages are installed automatically.

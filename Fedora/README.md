@@ -8,7 +8,7 @@ Install the NED-OS Fastfetch configuration and logo:
 
 ```bash
 mkdir -p ~/.config/fastfetch
-cp Fedora/fastfetch/config.jsonc Fedora/fastfetch/ned-logo.txt ~/.config/fastfetch/
+cp Fedora/fastfetch/config.jsonc Fedora/fastfetch/ned.txt ~/.config/fastfetch/
 fastfetch
 ```
 
@@ -30,3 +30,16 @@ The Fish helpers use `eza`, `bat`, `iproute` and `ss`. Install those tools befor
 To activate the configuration, start a new Fish shell. Back up any existing Fish or Starship configuration before copying these files.
 
 This is a configuration copy, not a system installer. It does not install packages or modify system settings.
+
+
+## GitHub contribution dashboard
+
+Install the script and Fish integration:
+
+```bash
+mkdir -p ~/.local/bin
+cp Fedora/terminal/scripts/github-fastfetch.py ~/.local/bin/
+cp Fedora/terminal/fish/functions/fastfetch.fish ~/.config/fish/functions/
+```
+
+Uses public GitHub contribution data. Requires Python and internet access; no GitHub token is needed.

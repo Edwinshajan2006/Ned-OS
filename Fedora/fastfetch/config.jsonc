@@ -1,34 +1,43 @@
 {
-    "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
-
-    "logo": {
-        "type": "file",
-        "source": "~/.config/fastfetch/ned-logo.txt",
-        "padding": {
-            "right": 3
-        }
-    },
-
-    "display": {
-        "separator": "  "
-    },
-
-    "modules": [
-        "title",
-        "separator",
-        "os",
-        "host",
-        "kernel",
-        "uptime",
-        "shell",
-        "terminal",
-        "cpu",
-        "gpu",
-        "memory",
-        "disk",
-        "localip",
-        "battery",
-        "de",
-        "wm"
-    ]
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "type": "file",
+    "source": "~/.config/fastfetch/ned.txt",
+    "padding": { "right": 5, "top": 1 },
+    "color": {
+      "1": "38;2;255;92;168",
+      "2": "38;2;40;231;215",
+      "3": "38;2;93;169;255",
+      "4": "38;2;255;179;71",
+      "5": "38;2;183;140;255",
+      "6": "38;2;69;224;168"
+    }
+  },
+  "display": {
+    "separator": " ",
+    "key": { "width": 12, "type": "string" },
+    "color": { "keys": "cyan", "output": "default" }
+  },
+  "modules": [
+    { "type": "custom", "format": "╭────────────────────────────────────────╮" },
+    { "type": "title", "key": " user", "keyColor": "magenta", "format": "{user-name}" },
+    { "type": "host", "key": " hname", "keyColor": "cyan", "format": "{name}" },
+    { "type": "uptime", "key": "󰅐 uptime", "keyColor": "blue" },
+    { "type": "os", "key": " distro", "keyColor": "cyan", "format": "{name} {version}" },
+    { "type": "kernel", "key": " kernel", "keyColor": "magenta" },
+    { "type": "wm", "key": " wm", "keyColor": "blue" },
+    { "type": "de", "key": "󰇄 desktop", "keyColor": "cyan" },
+    { "type": "terminal", "key": " term", "keyColor": "magenta" },
+    { "type": "shell", "key": " shell", "keyColor": "cyan" },
+    { "type": "packages", "key": "󰏖 packages", "keyColor": "yellow" },
+    { "type": "cpu", "key": " cpu", "keyColor": "yellow", "format": "{name}" },
+    { "type": "gpu", "key": "󰢮 gpu", "keyColor": "magenta" },
+    { "type": "disk", "key": "󰋊 disk", "keyColor": "blue", "folders": "/" },
+    { "type": "memory", "key": "󰍛 memory", "keyColor": "green", "format": "{used} / {total} ({percentage})" },
+    { "type": "battery", "key": " battery", "keyColor": "green" },
+    { "type": "display", "key": "󰍹 display", "keyColor": "cyan" },
+    { "type": "custom", "format": "╰────────────────────────────────────────╯" },
+    { "type": "colors", "symbol": "square", "paddingLeft": 0 },
+    { "type": "custom", "format": "NED-OS // SYSTEM ONLINE" }
+  ]
 }
