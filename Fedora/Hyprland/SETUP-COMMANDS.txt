@@ -1,0 +1,267 @@
+NED-OS - FEDORA HYPRLAND SETUP COMMAND LOG
+===========================================
+Date: 2026-12-04
+System: Fedora Linux 44 Workstation
+Compositor: Hyprland 0.57.2
+Shell: Fish
+Repository: https://github.com/Edwinshajan2006/Ned-OS
+Branch: main
+
+PURPOSE
+-------
+This file records the commands and configuration steps used to add Hyprland
+alongside the existing GNOME desktop, then configure Waybar, Wofi, Ptyxis,
+Nautilus and the audio mixer.
+
+IMPORTANT NOTES
+---------------
+- The commands below are Fish-compatible unless explicitly noted.
+- Run package commands on Fedora.
+- The Hyprland package in this setup uses the Lua configuration:
+  ~/.config/hypr/hyprland.lua
+- The older hyprland.conf file was created during initial setup, but Hyprland
+  0.57.2 selected hyprland.lua. The .conf file is not the active config.
+- GNOME was kept installed as a fallback.
+- Commands are consolidated from the setup session. Some configuration
+  edits are shown as reproducible equivalents rather than a byte-for-byte
+  shell transcript.
+
+1. ENABLE THE HYPRLAND COPR
+---------------------------
+sudo dnf copr enable ashbuk/Hyprland-Fedora
+
+Repository ID used for the following installs:
+copr:copr.fedorainfracloud.org:ashbuk:Hyprland-Fedora
+
+2. INSTALL HYPRLAND AND PORTAL
+------------------------------
+sudo dnf --disablerepo='*' \
+  --enablerepo=fedora \
+  --enablerepo=updates \
+  --enablerepo='copr:copr.fedorainfracloud.org:ashbuk:Hyprland-Fedora' \
+  install hyprland xdg-desktop-portal-hyprland
+
+Installed in this setup:
+- Hyprland 0.57.2
+- xdg-desktop-portal-hyprland
+- hypridle
+- hyprlock
+- nwg-panel
+- brightnessctl
+- playerctl
+- required dependencies
+
+3. CREATE THE CONFIG DIRECTORY AND BACKUPS
+------------------------------------------
+mkdir -p ~/.config/hypr
+
+An initial legacy config file was created during setup:
+~/.config/hypr/hyprland.conf
+
+A backup was made:
+cp ~/.config/hypr/hyprland.conf ~/.config/hypr/hyprland.conf.bak
+
+Hyprland 0.57.2 generated/used the Lua config:
+~/.config/hypr/hyprland.lua
+
+Backup the Lua config before editing:
+cp ~/.config/hypr/hyprland.lua ~/.config/hypr/hyprland.lua.bak
+
+4. CONFIGURE THE LUA SETTINGS
+-----------------------------
+The active Lua config was edited to use the applications already installed
+on this Fedora system and the NED-OS cyan accent.
+
+Final intended values:
+- terminal = "ptyxis"
+- fileManager = "nautilus"
+- menu = "wofi --show drun"
+- gaps_out = 12
+- active border = rgba(00d9ffff)
+- inactive border = rgba(333333aa)
+
+A reproducible Python edit for the generated Lua config is below. It only
+changes the matching default values and avoids editing unrelated settings.
+
+python3 -c '
+from pathlib import Path
+p = Path.home() / ".config/hypr/hyprland.lua"
+s = p.read_text()
+replacements = {
+    "local terminal = \"kitty\"": "local terminal = \"ptyxis\"",
+    "local fileManager = \"dolphin\"": "local fileManager = \"nautilus\"",
+    "local menu = \"hyprlauncher\"": "local menu = \"wofi --show drun\"",
+    "gaps_out = 20": "gaps_out = 12",
+    "rgba(33ccffee)": "rgba(00d9ffff)",
+    "rgba(595959aa)": "rgba(333333aa)",
+}
+for old, new in replacements.items():
+    if old in s:
+        s = s.replace(old, new)
+p.write_text(s)
+print("Hyprland Lua settings updated.")
+'
+
+NOTE: The exact original generated border strings can vary with the package
+template. If a replacement string is not present, edit the relevant
+hl.config values manually. The resulting config was validated successfully.
+
+5. AUTOSTART WAYBAR FROM HYPRLAND
+---------------------------------
+The following hook was added to ~/.config/hypr/hyprland.lua, before the
+environment-variable section:
+
+hl.on("hyprland.start", function()
+    hl.exec_cmd("waybar")
+end)
+
+6. INSTALL WAYBAR AND WOFI
+--------------------------
+sudo dnf --disablerepo='*' \
+  --enablerepo=fedora \
+  --enablerepo=updates \
+  --enablerepo='copr:copr.fedorainfracloud.org:ashbuk:Hyprland-Fedora' \
+  install -y waybar wofi
+
+Applications used:
+- Waybar: status bar
+- Wofi: application launcher
+
+7. CREATE WAYBAR CONFIGURATION
+------------------------------
+mkdir -p ~/.config/waybar
+
+Files created:
+- ~/.config/waybar/config.jsonc
+- ~/.config/waybar/style.css
+
+The Waybar configuration used:
+- position: top
+- height: 36
+- left: Hyprland workspaces and active window title
+- center: clock
+- right: network, pulseaudio, battery and system tray
+- volume click action: pavucontrol
+
+The stylesheet used a dark translucent background, cyan accent/border,
+cyan active workspace and clock, and warning/critical battery states.
+
+Validate the JSON configuration:
+python3 -c '
+import json
+from pathlib import Path
+p = Path.home() / ".config/waybar/config.jsonc"
+json.loads(p.read_text())
+print("Waybar JSON: valid")
+'
+
+8. INSTALL THE PAVUCONTROL MIXER
+--------------------------------
+sudo dnf --disablerepo='*' \
+  --enablerepo=fedora \
+  --enablerepo=updates \
+  --enablerepo='copr:copr.fedorainfracloud.org:ashbuk:Hyprland-Fedora' \
+  install -y pavucontrol
+
+The first attempt used the mistyped command "wsudo" and did not run.
+The corrected "sudo" command installed pavucontrol successfully.
+
+9. VALIDATE THE CONFIGURATION AND SESSION
+-----------------------------------------
+Hyprland --verify-config
+
+Check installed applications:
+command -v ptyxis
+command -v nautilus
+command -v wofi
+command -v waybar
+command -v pavucontrol
+
+Check installed portal packages:
+rpm -q xdg-desktop-portal xdg-desktop-portal-gnome xdg-desktop-portal-hyprland
+
+Check login sessions:
+ls -l /usr/share/wayland-sessions/ | grep -i hypr
+
+Inspect session launch commands:
+grep -H -E '^(Name|Exec|TryExec)=' /usr/share/wayland-sessions/hyprland*.desktop
+
+Check session executable:
+command -v start-hyprland
+
+Available entries:
+- Hyprland: /usr/bin/start-hyprland
+- Hyprland (uwsm-managed): uwsm start -e -D Hyprland hyprland.desktop
+
+The regular Hyprland session was selected for the first launch test.
+GNOME was retained as a fallback.
+
+10. FIRST SESSION DIAGNOSTICS
+------------------------------
+Run these commands from a terminal inside Hyprland:
+
+printf '\n--- Desktop ---\n'
+echo $XDG_CURRENT_DESKTOP
+
+printf '\n--- Compositor ---\n'
+hyprctl version
+
+printf '\n--- Waybar ---\n'
+pgrep -a waybar
+
+printf '\n--- Workspaces ---\n'
+hyprctl workspaces
+
+printf '\n--- Monitors ---\n'
+hyprctl monitors
+
+Additional checks:
+hyprctl clients
+hyprctl binds
+hyprctl monitors
+
+11. KEYBINDINGS IN THE CONFIG
+-----------------------------
+SUPER + Q              Open terminal (Ptyxis)
+SUPER + C              Close active window
+SUPER + E              Open file manager (Nautilus)
+SUPER + R              Open application launcher (Wofi)
+SUPER + M              Exit Hyprland
+SUPER + V              Toggle floating mode
+SUPER + Arrow keys     Change window focus
+SUPER + 1-9            Switch workspace
+SUPER + SHIFT + 1-9    Move active window to workspace
+
+SUPER means the Windows/Super key.
+
+12. CURRENT SETUP STATUS
+------------------------
+Validated in the first Hyprland session:
+- XDG_CURRENT_DESKTOP reported Hyprland.
+- Hyprland 0.57.2 was running.
+- Waybar process was running.
+- Monitor eDP-1 was detected at 1920x1080, 60 Hz.
+- Monitor scale was 1.5.
+- Dwindle layout was active.
+- Waybar reserved 104 pixels at the top.
+
+The Waybar test performed while still logged into GNOME produced a
+wlr-layer-shell protocol error. This was expected because GNOME/Mutter does
+not provide the layer-shell protocol Waybar needs. Waybar subsequently ran
+inside the Hyprland session.
+
+The "Couldn't bind the Hyprland Socket 2" message during
+Hyprland --verify-config was observed outside an active compositor session.
+The verifier still reported "config ok".
+
+13. USEFUL ROLLBACK / FALLBACK
+------------------------------
+To return to GNOME:
+1. Log out of Hyprland.
+2. Select GNOME from the login screen session selector.
+3. Log in normally.
+
+Do not uninstall GNOME as part of this Hyprland setup.
+
+END OF SETUP LOG
+================
