@@ -2,6 +2,10 @@
 
 Current Fedora workstation configuration for Fedora Workstation with GNOME, Wayland and Fish.
 
+## Before installing
+
+Run the commands below from the root of a cloned NED-OS repository. Back up existing configuration files before replacing them. These instructions copy configuration files only; they do not install dependencies.
+
 ## Fastfetch
 
 Install the NED-OS Fastfetch configuration and logo:
