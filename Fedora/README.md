@@ -1,18 +1,14 @@
 # NED-OS for Fedora
 
-Current Fedora workstation configuration for Fedora Workstation with GNOME, Wayland and Fish.
+Personal Fedora workstation configuration for GNOME, Wayland, Fish and Hyprland.
 
 ## Before installing
 
-Run the commands below from the root of a cloned NED-OS repository. Back up existing configuration files before replacing them. These instructions copy configuration files only; they do not install dependencies.
+Run commands from the root of the cloned NED-OS repository. Back up existing configuration files before replacing them.
 
-## Before installing
-
-Run the commands below from the root of a cloned NED-OS repository. Back up existing configuration files before replacing them. These instructions copy configuration files only; they do not install dependencies.
+These instructions copy configuration files only. They do not install packages or modify system-wide settings.
 
 ## Fastfetch
-
-Install the NED-OS Fastfetch configuration and logo:
 
 ```bash
 mkdir -p ~/.config/fastfetch
@@ -20,11 +16,9 @@ cp Fedora/fastfetch/config.jsonc Fedora/fastfetch/ned.txt ~/.config/fastfetch/
 fastfetch
 ```
 
+The configuration expects the logo at `~/.config/fastfetch/ned.txt`.
+
 ## Fish and Starship
-
-The `terminal/` folder contains Fish configuration, helper functions and the Starship prompt.
-
-Install the Fish configuration and functions:
 
 ```bash
 mkdir -p ~/.config/fish/functions
@@ -33,21 +27,32 @@ cp Fedora/terminal/fish/functions/*.fish ~/.config/fish/functions/
 cp Fedora/terminal/starship.toml ~/.config/starship.toml
 ```
 
-The Fish helpers use `eza`, `bat`, `iproute` and `ss`. Install those tools before using the matching helpers. The `update` function uses Fedora's DNF package manager.
-
-To activate the configuration, start a new Fish shell. Back up any existing Fish or Starship configuration before copying these files.
-
-This is a configuration copy, not a system installer. It does not install packages or modify system settings.
-
+The helpers use Eza, Bat, iproute and DNF. Install required dependencies separately. Start a new Fish shell to activate the configuration.
 
 ## GitHub contribution dashboard
 
-Install the script and Fish integration:
-
 ```bash
-mkdir -p ~/.local/bin
+mkdir -p ~/.local/bin ~/.config/fish/functions
 cp Fedora/terminal/scripts/github-fastfetch.py ~/.local/bin/
 cp Fedora/terminal/fish/functions/fastfetch.fish ~/.config/fish/functions/
 ```
 
 Uses public GitHub contribution data. Requires Python and internet access; no GitHub token is needed.
+
+## Hyprland and Waybar
+
+The repository includes a separate Hyprland desktop configuration:
+
+- `Hyprland/hyprland/hyprland.lua` - Hyprland configuration.
+- `Hyprland/waybar/config.jsonc` - Waybar configuration.
+- `Hyprland/waybar/style.css` - Waybar styling.
+- `Hyprland/README.md` - features, keybindings and restore instructions.
+
+See [Hyprland README](Hyprland/README.md) before installing.
+
+## Important
+
+- Back up existing configuration before copying files.
+- Review scripts and configuration before running them.
+- GNOME and Hyprland are separate desktop environments.
+- No packages are installed automatically.
