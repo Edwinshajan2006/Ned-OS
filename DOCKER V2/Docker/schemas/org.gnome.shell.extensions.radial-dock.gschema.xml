@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.radial-dock" path="/org/gnome/shell/extensions/radial-dock/">
+    <key name="toggle-dock" type="as">
+      <default>['&lt;Super&gt;d']</default>
+      <summary>Toggle the Radial Dock</summary>
+      <description>Keyboard shortcut used to open and close the radial application dock.</description>
+    </key>
+  </schema>
+</schemalist>
