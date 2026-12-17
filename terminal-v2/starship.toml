@@ -1,27 +1,42 @@
-format = """
-$directory$git_branch$git_status$cmd_duration$line_break$character"""
+add_newline = false
+format = "$username$directory$git_branch$git_status$time\n$character"
+palette = "ned"
+
+[palettes.ned]
+pink = "#ff5ca8"
+cyan = "#27e7d7"
+blue = "#5da9ff"
+purple = "#b78cff"
+orange = "#ffb347"
+navy = "#07111f"
+white = "#d7e7ff"
+
+[username]
+show_always = true
+style_user = "fg:navy bg:pink bold"
+format = "[ $user ㉿ os ]($style)"
 
 [directory]
-style = "bold blue"
-format = "[$path]($style) "
+style = "fg:navy bg:orange bold"
+format = "[ $path ]($style)"
 truncation_length = 3
 truncate_to_repo = false
 
 [git_branch]
-symbol = " "
-style = "bold purple"
-format = "[$symbol$branch]($style) "
+symbol = " "
+style = "fg:navy bg:cyan bold"
+format = "[ $symbol$branch ]($style)"
 
 [git_status]
-style = "bold cyan"
-format = "[$all_status$ahead_behind]($style) "
+style = "fg:navy bg:cyan bold"
+format = "[$all_status$ahead_behind]($style)"
 
-[cmd_duration]
-min_time = 1000
-style = "yellow"
-format = " [$duration]($style)"
+[time]
+disabled = false
+time_format = "%H:%M"
+style = "fg:navy bg:blue bold"
+format = "[  $time ]($style)"
 
 [character]
-success_symbol = "[❯](bold cyan)"
-error_symbol = "[❯](bold red)"
-vimcmd_symbol = "[❮](bold purple)"
+success_symbol = "[❯](fg:cyan bold)"
+error_symbol = "[❯](fg:pink bold)"
